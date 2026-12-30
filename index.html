@@ -46,10 +46,6 @@ footer{text-align:center;padding:30px;color:#2bb80f;opacity:0;animation:spinInRi
 .insta{position:fixed;bottom:24px;right:24px;background:linear-gradient(45deg,#051a05,#0d3b0d,#1f6611);color:#39ff14;border:2px solid #39ff14;padding:16px 26px;border-radius:40px;text-decoration:none;font-weight:bold;font-size:1.1rem;box-shadow:0 0 25px #39ff1466;z-index:50;transition:.3s;opacity:0;animation:spinInRight .9s cubic-bezier(.22,1,.36,1) 4.5s forwards}
 .insta:hover{transform:scale(1.1);background:#39ff14;color:#000;box-shadow:0 0 35px #39ff14aa}
 
-/* فاز Discover Tunisia لوطة */
-.discover-box{margin-top:10px;background:#071207;border:1px solid #39ff14;border-radius:12px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;box-shadow:0 0 24px #39ff1422}
-.discover-box p{color:#2bb80f;max-width:560px;font-size:.95rem}
-
 /* خريطة Google Maps حقيقية لـ Sidi Bou Said بالأخضر و الأسود */
 #sidiMapOverlay{position:fixed;inset:0;background:#000000f5;z-index:1000;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:14px}
 #sidiMapOverlay.open{display:flex;animation:fadeUp .3s ease}
@@ -124,13 +120,7 @@ footer{text-align:center;padding:30px;color:#2bb80f;opacity:0;animation:spinInRi
 
 <section id="discover">
 <h2>Discover Tunisia</h2>
-<div class="discover-box">
-<div>
-<p>// real Google Maps — Sidi Bou Said</p>
-<p>Tap to open a real interactive Google Map of Sidi Bou Said styled in neon green & black. Zoom and explore the streets, then exit anytime to return.</p>
-</div>
 <button class="btn" type="button" onclick="openSidiMap()">Open Sidi Bou Said Map</button>
-</div>
 </section>
 
 <div id="sidiMapOverlay" aria-hidden="true">
