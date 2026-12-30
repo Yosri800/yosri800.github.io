@@ -1,539 +1,88 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YOSRI | Cyber Portfolio</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yosri | Future Coder</title>
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    background: #050807;
-    color: #eafff5;
-    font-family: 'Rajdhani', sans-serif;
-    overflow-x: hidden;
-}
-
-:root {
-    --neon: #00ff88;
-    --dark: #050807;
-    --panel: #0b1510;
-}
-
-header {
-    min-height: 75px;
-    padding: 15px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #123b28;
-    background: rgba(5,8,7,.95);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
-
-.logo {
-    font-family: 'Orbitron', sans-serif;
-    color: var(--neon);
-    font-size: 24px;
-    font-weight: 900;
-    text-shadow: 0 0 12px var(--neon);
-}
-
-nav {
-    display: flex;
-    gap: 22px;
-    flex-wrap: wrap;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    font-size: 17px;
-    transition: .3s;
-}
-
-nav a:hover {
-    color: var(--neon);
-    text-shadow: 0 0 10px var(--neon);
-}
-
-section {
-    padding: 85px 8%;
-}
-
-.hero {
-    min-height: 85vh;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 40px;
-}
-
-.hero-content {
-    max-width: 600px;
-}
-
-.hero h1 {
-    font-family: 'Orbitron', sans-serif;
-    font-size: clamp(38px, 6vw, 70px);
-    color: var(--neon);
-    text-shadow: 0 0 20px #00ff8870;
-}
-
-.hero h2 {
-    margin: 15px 0;
-    font-size: 30px;
-}
-
-.hero p {
-    color: #a9c6b5;
-    font-size: 19px;
-    line-height: 1.6;
-}
-
-.hero-image img {
-    width: 280px;
-    height: 350px;
-    object-fit: cover;
-    border: 2px solid var(--neon);
-    border-radius: 15px;
-    box-shadow: 0 0 25px #00ff8850;
-}
-
-.btn {
-    display: inline-block;
-    margin: 25px 10px 0 0;
-    padding: 13px 25px;
-    background: var(--neon);
-    color: #001b0d;
-    font-weight: bold;
-    font-size: 18px;
-    text-decoration: none;
-    border: 1px solid var(--neon);
-    border-radius: 5px;
-    cursor: pointer;
-    transition: .3s;
-}
-
-.btn:hover {
-    background: transparent;
-    color: var(--neon);
-    box-shadow: 0 0 20px var(--neon);
-    transform: translateY(-4px);
-}
-
-.instagram-btn {
-    background: linear-gradient(45deg,#833ab4,#fd1d1d,#fcb045);
-    color: white;
-    border: none;
-}
-
-.instagram-btn:hover {
-    color: white;
-    box-shadow: 0 0 20px #fd1d1d;
-}
-
-.section-title {
-    font-family: 'Orbitron', sans-serif;
-    color: var(--neon);
-    font-size: 30px;
-    margin-bottom: 35px;
-    text-align: center;
-}
-
-.card-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-    gap: 22px;
-}
-
-.card {
-    background: var(--panel);
-    border: 1px solid #17452e;
-    border-radius: 12px;
-    padding: 25px;
-    transition: .3s;
-}
-
-.card:hover {
-    border-color: var(--neon);
-    box-shadow: 0 0 20px #00ff8830;
-    transform: translateY(-7px);
-}
-
-.card h3 {
-    color: var(--neon);
-    margin-bottom: 12px;
-    font-size: 23px;
-}
-
-.card p {
-    color: #b7cbbf;
-    font-size: 17px;
-    line-height: 1.5;
-}
-
-.skill {
-    margin-bottom: 20px;
-}
-
-.skill-name {
-    margin-bottom: 8px;
-    font-size: 18px;
-}
-
-.skill-bar {
-    height: 10px;
-    background: #18251e;
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-.skill-progress {
-    height: 100%;
-    background: var(--neon);
-    box-shadow: 0 0 12px var(--neon);
-    border-radius: 10px;
-}
-
-.terminal {
-    background: #020403;
-    border: 1px solid var(--neon);
-    border-radius: 10px;
-    padding: 25px;
-    color: var(--neon);
-    font-family: monospace;
-    line-height: 1.8;
-    box-shadow: 0 0 20px #00ff8820;
-}
-
-.terminal input {
-    background: transparent;
-    color: white;
-    border: none;
-    outline: none;
-    font-family: monospace;
-    font-size: 16px;
-    width: 70%;
-}
-
-footer {
-    text-align: center;
-    padding: 30px;
-    border-top: 1px solid #123b28;
-    color: #8ba99a;
-}
-
-/* Entrance animations */
-@keyframes enterLeft {
-    from {
-        opacity: 0;
-        transform: translateX(-120px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-@keyframes enterRight {
-    from {
-        opacity: 0;
-        transform: translateX(120px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-@keyframes enterTop {
-    from {
-        opacity: 0;
-        transform: translateY(-50px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes enterBottom {
-    from {
-        opacity: 0;
-        transform: translateY(50px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-body:not(.loaded) .entrance {
-    opacity: 0;
-}
-
-body.loaded .from-left {
-    animation: enterLeft .8s ease-out both;
-}
-
-body.loaded .from-right {
-    animation: enterRight .8s ease-out both;
-}
-
-body.loaded .from-top {
-    animation: enterTop .7s ease-out both;
-}
-
-body.loaded .from-bottom {
-    animation: enterBottom .8s ease-out both;
-}
-
-.delay-1 { animation-delay: .15s !important; }
-.delay-2 { animation-delay: .3s !important; }
-.delay-3 { animation-delay: .45s !important; }
-.delay-4 { animation-delay: .6s !important; }
-.delay-5 { animation-delay: .75s !important; }
-.delay-6 { animation-delay: .9s !important; }
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-delay: 0ms !important;
-        scroll-behavior: auto !important;
-    }
-}
-
-@media(max-width: 750px) {
-    header {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    nav {
-        justify-content: center;
-        gap: 12px;
-    }
-
-    .hero {
-        flex-direction: column-reverse;
-        text-align: center;
-        padding-top: 50px;
-    }
-
-    .hero-image img {
-        width: 220px;
-        height: 270px;
-    }
-}
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-size:130%}
+body{font-family:'Courier New',monospace;background:#000000;color:#39ff14;line-height:1.6;overflow-x:hidden}
+nav{display:flex;justify-content:space-between;padding:20px 8%;position:sticky;top:0;background:#000000ee;border-bottom:1px solid #39ff14;animation:dropIn .7s ease}
+nav b{color:#39ff14}
+nav a{color:#2bb80f;margin-left:20px;text-decoration:none;transition:.25s;display:inline-block}
+nav a:hover{color:#aaffaa;text-shadow:0 0 8px #39ff14;transform:scale(1.15)}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:40px;padding:80px 8%;flex-wrap:wrap}
+.hero>div{animation:slideInLeft .8s ease}
+.hero h1{font-size:5rem}
+.hero h1 span{color:#39ff14;text-shadow:0 0 15px #39ff1488}
+.hero p{color:#2bb80f;margin:15px 0;max-width:480px}
+.hero img{width:420px;height:420px;object-fit:cover;border-radius:50%;border:3px solid #39ff14;box-shadow:0 0 40px #39ff1488;animation:slideInRight .8s ease;transition:.3s}
+.hero img:hover{transform:scale(1.1);box-shadow:0 0 60px #39ff14cc}
+.btn{display:inline-block;padding:12px 24px;background:#39ff14;color:#000;border-radius:6px;text-decoration:none;font-weight:bold;transition:.25s}
+.btn:hover{transform:translateY(-3px) scale(1.15);box-shadow:0 6px 18px #39ff1488}
+section{padding:60px 8%}
+h2{color:#39ff14;margin-bottom:25px}
+h2::before{content:"> "}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.card{background:#0a0a0a;border:1px solid #1f6611;padding:25px;border-radius:10px;transition:.3s;opacity:0;animation:fadeUp .6s ease forwards}
+.card:nth-child(1){animation-delay:.05s}
+.card:nth-child(2){animation-delay:.15s}
+.card:nth-child(3){animation-delay:.25s}
+.card:nth-child(4){animation-delay:.35s}
+.card:nth-child(5){animation-delay:.45s}
+.card:nth-child(6){animation-delay:.55s}
+.card:nth-child(7){animation-delay:.65s}
+.card:hover{transform:translateY(-8px) scale(1.08);border-color:#39ff14;box-shadow:0 10px 25px #39ff1455}
+.card .e{font-size:2rem}
+footer{text-align:center;padding:30px;color:#2bb80f}
+@keyframes slideInLeft{from{opacity:0;transform:translateX(-80px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideInRight{from{opacity:0;transform:translateX(80px)}to{opacity:1;transform:translateX(0)}}
+@keyframes dropIn{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
 </style>
 </head>
-
 <body>
+<nav><b>YOSRI_</b><div><a href="#about">About</a><a href="#hobbies">Hobbies</a><a href="#goals">Goals</a></div></nav>
 
-<header>
-    <div class="logo entrance from-left">YOSRI</div>
-
-    <nav>
-        <a class="entrance from-top delay-1" href="#about">About</a>
-        <a class="entrance from-top delay-2" href="#skills">Skills</a>
-        <a class="entrance from-top delay-3" href="#hobbies">Hobbies</a>
-        <a class="entrance from-top delay-4" href="#projects">Projects</a>
-        <a class="entrance from-top delay-5" href="#goals">Goals</a>
-    </nav>
-</header>
-
-<section class="hero">
-
-    <div class="hero-content">
-        <h1 class="entrance from-left">HELLO, I'M YOSRI</h1>
-
-        <h2 class="entrance from-left delay-1">
-            Welcome To My Digital World
-        </h2>
-
-        <p class="entrance from-left delay-2">
-            Technology lover, creative thinker and future developer.
-            Welcome to my personal cyber world.
-        </p>
-
-        <a href="#about" class="btn entrance from-left delay-3">
-            EXPLORE MORE
-        </a>
-
-        <a href="https://www.instagram.com/yosri.zebda/"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="btn instagram-btn entrance from-right delay-4">
-            .ME ON INSTAGRAM
-        </a>
-    </div>
-
-    <div class="hero-image entrance from-right delay-2">
-        <img src="me.jpg" alt="Yosri">
-    </div>
-
-</section>
+<div class="hero">
+<div>
+<p>// hello world</p>
+<h1>I'm <span>Yosri.</span></h1>
+<p>A 7th grade student who loves technology, coding and sports. One day I will be a coder or a cybersecurity expert.</p>
+<a class="btn" href="#hobbies">Explore my world</a>
+</div>
+<img src="me.jpg" alt="Yosri">
+</div>
 
 <section id="about">
-    <h2 class="section-title entrance from-bottom">ABOUT ME</h2>
-
-    <div class="card entrance from-left">
-        <h3>Who Am I?</h3>
-        <p>
-            I'm Yosri. I love technology, creativity and discovering
-            new things. This is my personal space where I share
-            my interests and projects.
-        </p>
-    </div>
-</section>
-
-<section id="skills">
-    <h2 class="section-title entrance from-bottom">MY SKILLS</h2>
-
-    <div class="card-container">
-        <div class="card entrance from-left delay-1">
-            <h3>HTML</h3>
-            <p>Building web page structures.</p>
-        </div>
-
-        <div class="card entrance from-bottom delay-2">
-            <h3>CSS</h3>
-            <p>Designing creative interfaces.</p>
-        </div>
-
-        <div class="card entrance from-right delay-3">
-            <h3>Creativity</h3>
-            <p>Turning ideas into projects.</p>
-        </div>
-    </div>
+<h2>About me</h2>
+<p>I'm Yosri, a 7th grade student in middle school, living in Sfax, Tunisia. I love learning how computers work and how to protect them. I also love team sports and challenges.</p>
 </section>
 
 <section id="hobbies">
-    <h2 class="section-title entrance from-bottom">MY HOBBIES</h2>
-
-    <div class="card-container">
-        <div class="card entrance from-left delay-1">
-            <h3>Gaming</h3>
-            <p>Exploring virtual worlds and challenges.</p>
-        </div>
-
-        <div class="card entrance from-bottom delay-2">
-            <h3>Technology</h3>
-            <p>Discovering new technologies.</p>
-        </div>
-
-        <div class="card entrance from-right delay-3">
-            <h3>Design</h3>
-            <p>Creating new visual ideas.</p>
-        </div>
-    </div>
-</section>
-
-<section id="projects">
-    <h2 class="section-title entrance from-bottom">MY PROJECTS</h2>
-
-    <div class="card-container">
-        <div class="card entrance from-left delay-1">
-            <h3>Personal Portfolio</h3>
-            <p>My own cyberpunk-style website.</p>
-        </div>
-
-        <div class="card entrance from-right delay-2">
-            <h3>Future Projects</h3>
-            <p>More creative projects coming soon.</p>
-        </div>
-    </div>
+<h2>My hobbies</h2>
+<div class="grid">
+<div class="card"><div class="e">💻</div><h3>Computer Science</h3><p>Building things with code.</p></div>
+<div class="card"><div class="e">🚀</div><h3>Technology</h3><p>Exploring new ideas and tools.</p></div>
+<div class="card"><div class="e">⚽</div><h3>Football</h3><p>Teamwork and energy.</p></div>
+<div class="card"><div class="e">🎾</div><h3>Padel</h3><p>Speed and focus.</p></div>
+<div class="card"><div class="e">🎮</div><h3>Gaming</h3><p>Strategy and fun.</p></div>
+<div class="card"><div class="e">🔐</div><h3>Cyber Puzzles</h3><p>Solving logic challenges.</p></div>
+<div class="card" style="grid-column:1/-1"><div class="e">🍽️</div><h3>Food</h3><p>I love fast food, and I also really enjoy traditional Tunisian food like couscous and homemade dishes.</p></div>
+</div>
 </section>
 
 <section id="goals">
-    <h2 class="section-title entrance from-bottom">MY GOALS</h2>
-
-    <div class="card entrance from-left">
-        <h3>My Future</h3>
-        <p>
-            Learning more about programming, improving my skills
-            and building amazing digital experiences.
-        </p>
-    </div>
+<h2>My goals</h2>
+<div class="grid">
+<div class="card"><h3>Become a coder</h3><p>Create apps and websites.</p></div>
+<div class="card"><h3>Cybersecurity</h3><p>Protect people online.</p></div>
+</div>
 </section>
 
-<section id="terminal">
-    <h2 class="section-title entrance from-bottom">CYBER TERMINAL</h2>
+<footer>© 2026 Yosri. From Sfax, Tunisia. Favorite color: black.</footer>
 
-    <div class="terminal entrance from-right">
-        <div>YOSRI@CYBER:~$ Welcome to my terminal</div>
-        <div>Type "help" to see available commands.</div>
-        <br>
-
-        <label for="command">YOSRI@CYBER:~$ </label>
-        <input id="command" type="text" placeholder="Type a command...">
-        <div id="output"></div>
-    </div>
-</section>
-
-<footer>
-    <p>© 2026 YOSRI | ALL RIGHTS RESERVED</p>
-    <a href="https://www.instagram.com/yosri.zebda/"
-       target="_blank"
-       rel="noopener noreferrer"
-       class="btn instagram-btn entrance from-bottom">
-        INSTAGRAM
-    </a>
-</footer>
-
-<script>
-/* Start entrance animations after page loads */
-window.addEventListener("load", function () {
-    document.body.classList.add("loaded");
-});
-
-/* Terminal commands */
-const commandInput = document.getElementById("command");
-const output = document.getElementById("output");
-
-commandInput.addEventListener("keydown", function(event) {
-    if (event.key === "Enter") {
-        const command = commandInput.value.trim().toLowerCase();
-
-        let response = "";
-
-        if (command === "help") {
-            response = "Commands: help, about, skills, instagram, clear";
-        } else if (command === "about") {
-            response = "I'm Yosri. Welcome to my digital world!";
-        } else if (command === "skills") {
-            response = "HTML | CSS | Creativity";
-        } else if (command === "instagram") {
-            response = "Instagram: instagram.com/yosri.zebda";
-        } else if (command === "clear") {
-            output.innerHTML = "";
-            commandInput.value = "";
-            return;
-        } else {
-            response = "Command not found. Type help.";
-        }
-
-        output.innerHTML += "<div>> " + response + "</div>";
-        commandInput.value = "";
-    }
-});
-</script>
-
+<a href="https://www.instagram.com/yosri.zebda/" target="_blank" style="position:fixed;bottom:24px;right:24px;background:#000;color:#fff;padding:12px 20px;border-radius:30px;text-decoration:none;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,.3)">📷 me on Instagram</a>
 </body>
 </html>
