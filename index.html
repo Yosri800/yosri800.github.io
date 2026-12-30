@@ -1,665 +1,538 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050807">
-<title>YOSRI | Future Developer</title>
+<title>YOSRI | Cyber Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap');
-
-:root {
-  --green: #39ff14;
-  --dark: #050807;
-  --panel: #0b1510;
-  --muted: #8ba394;
-  --glow: 0 0 20px #39ff1455;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-  font-family: 'Rajdhani', sans-serif;
-  background: var(--dark);
-  color: #eaffed;
-  overflow-x: hidden;
-  font-size: 19px;
+    background: #050807;
+    color: #eafff5;
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
 }
 
-/* BACKGROUND */
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background-image:
-    linear-gradient(#39ff1409 1px, transparent 1px),
-    linear-gradient(90deg,#39ff1409 1px,transparent 1px);
-  background-size: 45px 45px;
-  pointer-events: none;
-  z-index: -1;
+:root {
+    --neon: #00ff88;
+    --dark: #050807;
+    --panel: #0b1510;
 }
 
-body::after {
-  content: "";
-  position: fixed;
-  width: 500px;
-  height: 500px;
-  background: #39ff1410;
-  filter: blur(120px);
-  top: 10%;
-  left: -200px;
-  border-radius: 50%;
-  z-index: -1;
-}
-
-/* NAVIGATION */
-
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 20px 8%;
-  background: #050807eF;
-  border-bottom: 1px solid #39ff1440;
-  backdrop-filter: blur(15px);
+header {
+    min-height: 75px;
+    padding: 15px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #123b28;
+    background: rgba(5,8,7,.95);
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 .logo {
-  font-family: Orbitron;
-  color: var(--green);
-  font-size: 23px;
-  font-weight: 800;
-  text-shadow: var(--glow);
+    font-family: 'Orbitron', sans-serif;
+    color: var(--neon);
+    font-size: 24px;
+    font-weight: 900;
+    text-shadow: 0 0 12px var(--neon);
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
 }
 
 nav a {
-  color: #b8d8c0;
-  text-decoration: none;
-  margin-left: 25px;
-  transition: .3s;
+    color: white;
+    text-decoration: none;
+    font-size: 17px;
+    transition: .3s;
 }
 
 nav a:hover {
-  color: var(--green);
-  text-shadow: var(--glow);
+    color: var(--neon);
+    text-shadow: 0 0 10px var(--neon);
 }
 
-/* HERO */
+section {
+    padding: 85px 8%;
+}
 
 .hero {
-  min-height: 85vh;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 50px;
-  padding: 90px 10%;
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
 }
 
 .hero-content {
-  max-width: 650px;
-}
-
-.terminal {
-  color: var(--green);
-  font-family: monospace;
-  margin-bottom: 25px;
-  letter-spacing: 2px;
+    max-width: 600px;
 }
 
 .hero h1 {
-  font-family: Orbitron;
-  font-size: clamp(40px, 7vw, 85px);
-  line-height: 1.2;
-}
-
-.hero h1 span {
-  color: var(--green);
-  text-shadow: 0 0 25px #39ff1477;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(38px, 6vw, 70px);
+    color: var(--neon);
+    text-shadow: 0 0 20px #00ff8870;
 }
 
 .hero h2 {
-  color: #9ab9a3;
-  font-size: 26px;
-  margin: 15px 0;
+    margin: 15px 0;
+    font-size: 30px;
 }
 
 .hero p {
-  color: var(--muted);
-  font-size: 21px;
-  line-height: 1.6;
-  margin-bottom: 30px;
+    color: #a9c6b5;
+    font-size: 19px;
+    line-height: 1.6;
+}
+
+.hero-image img {
+    width: 280px;
+    height: 350px;
+    object-fit: cover;
+    border: 2px solid var(--neon);
+    border-radius: 15px;
+    box-shadow: 0 0 25px #00ff8850;
 }
 
 .btn {
-  display: inline-block;
-  padding: 13px 27px;
-  background: var(--green);
-  color: #000;
-  font-weight: 700;
-  text-decoration: none;
-  border: 1px solid var(--green);
-  border-radius: 5px;
-  transition: .3s;
-  box-shadow: var(--glow);
+    display: inline-block;
+    margin: 25px 10px 0 0;
+    padding: 13px 25px;
+    background: var(--neon);
+    color: #001b0d;
+    font-weight: bold;
+    font-size: 18px;
+    text-decoration: none;
+    border: 1px solid var(--neon);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: .3s;
 }
 
 .btn:hover {
-  background: transparent;
-  color: var(--green);
-  transform: translateY(-4px);
+    background: transparent;
+    color: var(--neon);
+    box-shadow: 0 0 20px var(--neon);
+    transform: translateY(-4px);
 }
 
-.photo-container {
-  position: relative;
-  width: 330px;
-  height: 330px;
-  flex-shrink: 0;
+.instagram-btn {
+    background: linear-gradient(45deg,#833ab4,#fd1d1d,#fcb045);
+    color: white;
+    border: none;
 }
 
-.photo-container::before {
-  content: "";
-  position: absolute;
-  inset: -12px;
-  border: 2px dashed var(--green);
-  border-radius: 50%;
-  animation: rotate 15s linear infinite;
-}
-
-.photo-container img {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 4px solid var(--green);
-  box-shadow: 0 0 50px #39ff1466;
-}
-
-@keyframes rotate {
-  to { transform: rotate(360deg); }
-}
-
-/* SECTIONS */
-
-section {
-  padding: 90px 10%;
+.instagram-btn:hover {
+    color: white;
+    box-shadow: 0 0 20px #fd1d1d;
 }
 
 .section-title {
-  font-family: Orbitron;
-  color: var(--green);
-  font-size: clamp(25px, 4vw, 36px);
-  margin-bottom: 40px;
-  text-shadow: var(--glow);
+    font-family: 'Orbitron', sans-serif;
+    color: var(--neon);
+    font-size: 30px;
+    margin-bottom: 35px;
+    text-align: center;
 }
 
-.section-title::before {
-  content: "> ";
-}
-
-.about-text {
-  max-width: 850px;
-  color: #a7bcae;
-  line-height: 1.9;
-  font-size: 21px;
-}
-
-/* CARDS */
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 25px;
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 22px;
 }
 
 .card {
-  position: relative;
-  background: linear-gradient(145deg,#102017,#080e0b);
-  border: 1px solid #24552f;
-  border-radius: 12px;
-  padding: 30px;
-  transition: .4s;
-  overflow: hidden;
-}
-
-.card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 2px;
-  background: var(--green);
-  transition: .5s;
-}
-
-.card:hover::before {
-  left: 0;
+    background: var(--panel);
+    border: 1px solid #17452e;
+    border-radius: 12px;
+    padding: 25px;
+    transition: .3s;
 }
 
 .card:hover {
-  transform: translateY(-9px);
-  border-color: var(--green);
-  box-shadow: 0 10px 35px #39ff1422;
-}
-
-.card .emoji {
-  font-size: 40px;
-  margin-bottom: 15px;
+    border-color: var(--neon);
+    box-shadow: 0 0 20px #00ff8830;
+    transform: translateY(-7px);
 }
 
 .card h3 {
-  font-family: Orbitron;
-  font-size: 17px;
-  color: var(--green);
-  margin-bottom: 12px;
+    color: var(--neon);
+    margin-bottom: 12px;
+    font-size: 23px;
 }
 
 .card p {
-  color: var(--muted);
+    color: #b7cbbf;
+    font-size: 17px;
+    line-height: 1.5;
 }
-
-/* SKILLS */
 
 .skill {
-  margin-bottom: 28px;
+    margin-bottom: 20px;
 }
 
-.skill-info {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 10px;
-  color: #d7f5dc;
-  font-weight: 600;
+.skill-name {
+    margin-bottom: 8px;
+    font-size: 18px;
 }
 
-.progress {
-  height: 12px;
-  background: #17251b;
-  border-radius: 20px;
-  overflow: hidden;
-  border: 1px solid #24552f;
+.skill-bar {
+    height: 10px;
+    background: #18251e;
+    border-radius: 10px;
+    overflow: hidden;
 }
 
-.progress span {
-  display: block;
-  height: 100%;
-  width: 0;
-  background: linear-gradient(90deg,#168d20,var(--green));
-  box-shadow: 0 0 15px var(--green);
-  border-radius: 20px;
-  transition: width 1.6s ease;
+.skill-progress {
+    height: 100%;
+    background: var(--neon);
+    box-shadow: 0 0 12px var(--neon);
+    border-radius: 10px;
 }
 
-/* PROJECTS */
-
-.project-tag {
-  display: inline-block;
-  color: var(--green);
-  border: 1px solid #39ff1466;
-  padding: 4px 10px;
-  margin-top: 15px;
-  font-size: 14px;
-  border-radius: 5px;
+.terminal {
+    background: #020403;
+    border: 1px solid var(--neon);
+    border-radius: 10px;
+    padding: 25px;
+    color: var(--neon);
+    font-family: monospace;
+    line-height: 1.8;
+    box-shadow: 0 0 20px #00ff8820;
 }
 
-/* FOOTER */
+.terminal input {
+    background: transparent;
+    color: white;
+    border: none;
+    outline: none;
+    font-family: monospace;
+    font-size: 16px;
+    width: 70%;
+}
 
 footer {
-  border-top: 1px solid #24552f;
-  text-align: center;
-  padding: 35px;
-  color: var(--muted);
-}
-
-footer span {
-  color: var(--green);
-}
-
-/* SCROLL ANIMATION */
-
-.reveal {
-  opacity: 0;
-  transform: translateY(35px);
-  transition: .8s ease;
-}
-
-.reveal.active {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* MOBILE */
-
-@media(max-width: 800px) {
-  nav {
-    padding: 17px 5%;
-  }
-
-  nav a {
-    margin-left: 10px;
-    font-size: 15px;
-  }
-
-  .hero {
-    flex-direction: column-reverse;
     text-align: center;
-    padding: 65px 7%;
-  }
-
-  .photo-container {
-    width: 220px;
-    height: 220px;
-  }
-
-  section {
-    padding: 65px 7%;
-  }
+    padding: 30px;
+    border-top: 1px solid #123b28;
+    color: #8ba99a;
 }
 
-@media(max-width: 450px) {
-  nav {
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  nav a {
-    margin: 0 7px;
-    font-size: 14px;
-  }
+/* Entrance animations */
+@keyframes enterLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-120px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 
-@media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    animation: none !important;
-    transition: none !important;
-  }
+@keyframes enterRight {
+    from {
+        opacity: 0;
+        transform: translateX(120px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes enterTop {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes enterBottom {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+body:not(.loaded) .entrance {
+    opacity: 0;
+}
+
+body.loaded .from-left {
+    animation: enterLeft .8s ease-out both;
+}
+
+body.loaded .from-right {
+    animation: enterRight .8s ease-out both;
+}
+
+body.loaded .from-top {
+    animation: enterTop .7s ease-out both;
+}
+
+body.loaded .from-bottom {
+    animation: enterBottom .8s ease-out both;
+}
+
+.delay-1 { animation-delay: .15s !important; }
+.delay-2 { animation-delay: .3s !important; }
+.delay-3 { animation-delay: .45s !important; }
+.delay-4 { animation-delay: .6s !important; }
+.delay-5 { animation-delay: .75s !important; }
+.delay-6 { animation-delay: .9s !important; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-delay: 0ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media(max-width: 750px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 50px;
+    }
+
+    .hero-image img {
+        width: 220px;
+        height: 270px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<nav>
-  <div class="logo">YOSRI_</div>
-  <div>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#hobbies">Hobbies</a>
-    <a href="#projects">Projects</a>
-    <a href="#goals">Goals</a>
-  </div>
-</nav>
+<header>
+    <div class="logo entrance from-left">YOSRI</div>
 
-<!-- HERO -->
-
-<header class="hero">
-
-  <div class="hero-content reveal">
-    <div class="terminal">root@yosri:~$ hello_world</div>
-
-    <h1>I'm <span>YOSRI.</span></h1>
-
-    <h2>Future Developer | Cybersecurity Enthusiast</h2>
-
-    <p>
-      A student passionate about technology, programming,
-      cybersecurity and sports. Learning today, building
-      tomorrow.
-    </p>
-
-    <a class="btn" href="#about">EXPLORE MY WORLD →</a>
-  </div>
-
-  <div class="photo-container reveal">
-    <img src="me.jpg" alt="Yosri profile photo">
-  </div>
-
+    <nav>
+        <a class="entrance from-top delay-1" href="#about">About</a>
+        <a class="entrance from-top delay-2" href="#skills">Skills</a>
+        <a class="entrance from-top delay-3" href="#hobbies">Hobbies</a>
+        <a class="entrance from-top delay-4" href="#projects">Projects</a>
+        <a class="entrance from-top delay-5" href="#goals">Goals</a>
+    </nav>
 </header>
 
-<!-- ABOUT -->
+<section class="hero">
 
-<section id="about" class="reveal">
+    <div class="hero-content">
+        <h1 class="entrance from-left">HELLO, I'M YOSRI</h1>
 
-  <h2 class="section-title">About Me</h2>
+        <h2 class="entrance from-left delay-1">
+            Welcome To My Digital World
+        </h2>
 
-  <p class="about-text">
-    I'm Yosri, a middle school student from Sfax, Tunisia.
-    I'm fascinated by computers, programming and the digital
-    world. I enjoy discovering how technology works and
-    learning how to protect people online.
+        <p class="entrance from-left delay-2">
+            Technology lover, creative thinker and future developer.
+            Welcome to my personal cyber world.
+        </p>
 
-    My ambition is to become a professional developer
-    or a cybersecurity expert.
-  </p>
+        <a href="#about" class="btn entrance from-left delay-3">
+            EXPLORE MORE
+        </a>
+
+        <a href="https://www.instagram.com/yosri.zebda/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn instagram-btn entrance from-right delay-4">
+            .ME ON INSTAGRAM
+        </a>
+    </div>
+
+    <div class="hero-image entrance from-right delay-2">
+        <img src="me.jpg" alt="Yosri">
+    </div>
 
 </section>
 
-<!-- SKILLS -->
+<section id="about">
+    <h2 class="section-title entrance from-bottom">ABOUT ME</h2>
 
-<section id="skills" class="reveal">
-
-  <h2 class="section-title">My Skills</h2>
-
-  <p class="about-text" style="margin-bottom:35px">
-    My current learning journey. These levels represent
-    my personal progress, not professional certifications.
-  </p>
-
-  <div class="skill">
-    <div class="skill-info">
-      <span>HTML & CSS</span>
-      <span>70%</span>
+    <div class="card entrance from-left">
+        <h3>Who Am I?</h3>
+        <p>
+            I'm Yosri. I love technology, creativity and discovering
+            new things. This is my personal space where I share
+            my interests and projects.
+        </p>
     </div>
-    <div class="progress">
-      <span data-width="70%"></span>
-    </div>
-  </div>
-
-  <div class="skill">
-    <div class="skill-info">
-      <span>JavaScript</span>
-      <span>40%</span>
-    </div>
-    <div class="progress">
-      <span data-width="40%"></span>
-    </div>
-  </div>
-
-  <div class="skill">
-    <div class="skill-info">
-      <span>Computer Science</span>
-      <span>65%</span>
-    </div>
-    <div class="progress">
-      <span data-width="65%"></span>
-    </div>
-  </div>
-
-  <div class="skill">
-    <div class="skill-info">
-      <span>Cybersecurity</span>
-      <span>30%</span>
-    </div>
-    <div class="progress">
-      <span data-width="30%"></span>
-    </div>
-  </div>
-
-  <div class="skill">
-    <div class="skill-info">
-      <span>Problem Solving</span>
-      <span>75%</span>
-    </div>
-    <div class="progress">
-      <span data-width="75%"></span>
-    </div>
-  </div>
-
 </section>
 
-<!-- HOBBIES -->
+<section id="skills">
+    <h2 class="section-title entrance from-bottom">MY SKILLS</h2>
 
-<section id="hobbies" class="reveal">
+    <div class="card-container">
+        <div class="card entrance from-left delay-1">
+            <h3>HTML</h3>
+            <p>Building web page structures.</p>
+        </div>
 
-  <h2 class="section-title">My Hobbies</h2>
+        <div class="card entrance from-bottom delay-2">
+            <h3>CSS</h3>
+            <p>Designing creative interfaces.</p>
+        </div>
 
-  <div class="grid">
-
-    <div class="card">
-      <div class="emoji">💻</div>
-      <h3>Programming</h3>
-      <p>Building websites and discovering code.</p>
+        <div class="card entrance from-right delay-3">
+            <h3>Creativity</h3>
+            <p>Turning ideas into projects.</p>
+        </div>
     </div>
-
-    <div class="card">
-      <div class="emoji">🚀</div>
-      <h3>Technology</h3>
-      <p>Exploring innovation and new technologies.</p>
-    </div>
-
-    <div class="card">
-      <div class="emoji">⚽</div>
-      <h3>Football</h3>
-      <p>Teamwork, competition and energy.</p>
-    </div>
-
-    <div class="card">
-      <div class="emoji">🎾</div>
-      <h3>Padel</h3>
-      <p>Speed, precision and concentration.</p>
-    </div>
-
-    <div class="card">
-      <div class="emoji">🎮</div>
-      <h3>Gaming</h3>
-      <p>Strategy, creativity and fun.</p>
-    </div>
-
-    <div class="card">
-      <div class="emoji">🔐</div>
-      <h3>Cyber Puzzles</h3>
-      <p>Logic, investigation and problem solving.</p>
-    </div>
-
-    <div class="card">
-      <div class="emoji">🍽️</div>
-      <h3>Food</h3>
-      <p>Fast food and traditional Tunisian cuisine.</p>
-    </div>
-
-  </div>
 </section>
 
-<!-- PROJECTS -->
+<section id="hobbies">
+    <h2 class="section-title entrance from-bottom">MY HOBBIES</h2>
 
-<section id="projects" class="reveal">
+    <div class="card-container">
+        <div class="card entrance from-left delay-1">
+            <h3>Gaming</h3>
+            <p>Exploring virtual worlds and challenges.</p>
+        </div>
 
-  <h2 class="section-title">My Projects</h2>
+        <div class="card entrance from-bottom delay-2">
+            <h3>Technology</h3>
+            <p>Discovering new technologies.</p>
+        </div>
 
-  <div class="grid">
-
-    <div class="card">
-      <div class="emoji">🌐</div>
-      <h3>Personal Website</h3>
-      <p>My own digital portfolio built with HTML and CSS.</p>
-      <span class="project-tag">HTML / CSS</span>
+        <div class="card entrance from-right delay-3">
+            <h3>Design</h3>
+            <p>Creating new visual ideas.</p>
+        </div>
     </div>
-
-    <div class="card">
-      <div class="emoji">🔒</div>
-      <h3>Cyber Lab</h3>
-      <p>Learning digital security through safe exercises.</p>
-      <span class="project-tag">CYBERSECURITY</span>
-    </div>
-
-    <div class="card">
-      <div class="emoji">⚡</div>
-      <h3>Future Project</h3>
-      <p>More creative ideas and experiments coming soon.</p>
-      <span class="project-tag">COMING SOON</span>
-    </div>
-
-  </div>
 </section>
 
-<!-- GOALS -->
+<section id="projects">
+    <h2 class="section-title entrance from-bottom">MY PROJECTS</h2>
 
-<section id="goals" class="reveal">
+    <div class="card-container">
+        <div class="card entrance from-left delay-1">
+            <h3>Personal Portfolio</h3>
+            <p>My own cyberpunk-style website.</p>
+        </div>
 
-  <h2 class="section-title">My Future Goals</h2>
-
-  <div class="grid">
-
-    <div class="card">
-      <div class="emoji">👨‍💻</div>
-      <h3>Become a Developer</h3>
-      <p>Create useful applications, websites and software.</p>
+        <div class="card entrance from-right delay-2">
+            <h3>Future Projects</h3>
+            <p>More creative projects coming soon.</p>
+        </div>
     </div>
+</section>
 
-    <div class="card">
-      <div class="emoji">🛡️</div>
-      <h3>Cybersecurity Expert</h3>
-      <p>Learn to defend systems and protect people online.</p>
+<section id="goals">
+    <h2 class="section-title entrance from-bottom">MY GOALS</h2>
+
+    <div class="card entrance from-left">
+        <h3>My Future</h3>
+        <p>
+            Learning more about programming, improving my skills
+            and building amazing digital experiences.
+        </p>
     </div>
+</section>
 
-    <div class="card">
-      <div class="emoji">🚀</div>
-      <h3>Keep Improving</h3>
-      <p>Learn something new every day and never stop growing.</p>
+<section id="terminal">
+    <h2 class="section-title entrance from-bottom">CYBER TERMINAL</h2>
+
+    <div class="terminal entrance from-right">
+        <div>YOSRI@CYBER:~$ Welcome to my terminal</div>
+        <div>Type "help" to see available commands.</div>
+        <br>
+
+        <label for="command">YOSRI@CYBER:~$ </label>
+        <input id="command" type="text" placeholder="Type a command...">
+        <div id="output"></div>
     </div>
-
-  </div>
 </section>
 
 <footer>
-  <p>© 2026 <span>YOSRI</span> | Built with passion in Tunisia 🇹🇳</p>
-  <p>THINK. CODE. CREATE. PROTECT.</p>
+    <p>© 2026 YOSRI | ALL RIGHTS RESERVED</p>
+    <a href="https://www.instagram.com/yosri.zebda/"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="btn instagram-btn entrance from-bottom">
+        INSTAGRAM
+    </a>
 </footer>
 
 <script>
-
-// Reveal sections on scroll
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("active");
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.15 });
-
-document.querySelectorAll(".reveal").forEach(el => {
-  observer.observe(el);
+/* Start entrance animations after page loads */
+window.addEventListener("load", function () {
+    document.body.classList.add("loaded");
 });
 
-// Animate skill bars
-const skillObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.querySelectorAll(".progress span")
-        .forEach(bar => {
-          bar.style.width = bar.dataset.width;
-        });
-      skillObserver.unobserve(entry.target);
+/* Terminal commands */
+const commandInput = document.getElementById("command");
+const output = document.getElementById("output");
+
+commandInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        const command = commandInput.value.trim().toLowerCase();
+
+        let response = "";
+
+        if (command === "help") {
+            response = "Commands: help, about, skills, instagram, clear";
+        } else if (command === "about") {
+            response = "I'm Yosri. Welcome to my digital world!";
+        } else if (command === "skills") {
+            response = "HTML | CSS | Creativity";
+        } else if (command === "instagram") {
+            response = "Instagram: instagram.com/yosri.zebda";
+        } else if (command === "clear") {
+            output.innerHTML = "";
+            commandInput.value = "";
+            return;
+        } else {
+            response = "Command not found. Type help.";
+        }
+
+        output.innerHTML += "<div>> " + response + "</div>";
+        commandInput.value = "";
     }
-  });
-}, { threshold: 0.2 });
-
-const skills = document.querySelector("#skills");
-skillObserver.observe(skills);
-
+});
 </script>
 
 </body>
