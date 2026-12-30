@@ -50,17 +50,15 @@ footer{text-align:center;padding:30px;color:#2bb80f;opacity:0;animation:spinInRi
 .discover-box{margin-top:10px;background:#071207;border:1px solid #39ff14;border-radius:12px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;box-shadow:0 0 24px #39ff1422}
 .discover-box p{color:#2bb80f;max-width:560px;font-size:.95rem}
 
-/* Mini-Game خريطة سيدي بوسعيد */
-#sidiGame{position:fixed;inset:0;background:#000000f5;z-index:1000;display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px;gap:12px}
-#sidiGame.open{display:flex;animation:fadeUp .3s ease}
-.map-hud{width:min(560px,100%);display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:#39ff14}
-.map-hud button{background:transparent;color:#39ff14;border:1px solid #39ff14;border-radius:6px;padding:4px 12px;cursor:pointer;font-family:inherit;font-weight:bold}
+/* خريطة Google Maps حقيقية لـ Sidi Bou Said بالأخضر و الأسود */
+#sidiMapOverlay{position:fixed;inset:0;background:#000000f5;z-index:1000;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:14px}
+#sidiMapOverlay.open{display:flex;animation:fadeUp .3s ease}
+.map-hud{width:min(820px,100%);display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:#39ff14}
+.map-hud button{background:transparent;color:#39ff14;border:1px solid #39ff14;border-radius:6px;padding:6px 14px;cursor:pointer;font-family:inherit;font-weight:bold;transition:.2s}
 .map-hud button:hover{background:#39ff14;color:#000}
-#sidiCanvas{width:min(560px,100%);height:auto;background:#030b03;border:2px solid #39ff14;border-radius:12px;box-shadow:0 0 35px #39ff1444;display:block}
-.game-status{text-align:center;color:#aaffaa;font-size:.95rem;min-height:1.5em}
-.dpad{display:grid;grid-template-columns:repeat(3,54px);gap:6px;margin-top:4px}
-.dpad button{height:48px;background:#071207;color:#39ff14;border:1px solid #39ff14;border-radius:8px;font-size:1.1rem;cursor:pointer;font-family:inherit;user-select:none}
-.dpad button:active{background:#39ff14;color:#000}
+.gmap-wrap{width:min(820px,100%);height:min(480px,68vh);border:2px solid #39ff14;border-radius:14px;overflow:hidden;box-shadow:0 0 35px #39ff1444;background:#000}
+.gmap-wrap iframe{width:100%;height:100%;border:0;filter:grayscale(100%) invert(92%) hue-rotate(85deg) saturate(350%) contrast(1.15) brightness(0.9)}
+.map-tip{color:#2bb80f;font-size:.85rem;text-align:center}
 
 @keyframes spinInLeft{
   from{opacity:0;transform:translateX(-120vw) rotate(-360deg) scale(0.7)}
@@ -124,28 +122,27 @@ footer{text-align:center;padding:30px;color:#2bb80f;opacity:0;animation:spinInRi
 <h2>Discover Tunisia</h2>
 <div class="discover-box">
 <div>
-<p>// mini map game — Sidi Bou Said</p>
-<p>Enter a small green & black Google Maps style maze of Sidi Bou Said. Use arrow keys (or WASD / buttons) to reach the Cliff View and return automatically.</p>
+<p>// real Google Maps — Sidi Bou Said</p>
+<p>Tap to open a real interactive Google Map of Sidi Bou Said styled in neon green & black. Zoom and explore the streets, then exit anytime to return.</p>
 </div>
-<button class="btn" type="button" onclick="openSidiGame()">Play Sidi Bou Said</button>
+<button class="btn" type="button" onclick="openSidiMap()">Open Sidi Bou Said Map</button>
 </div>
 </section>
 
-<div id="sidiGame" aria-hidden="true">
+<div id="sidiMapOverlay" aria-hidden="true">
   <div class="map-hud">
-    <span>MAP // SIDI BOU SAID</span>
-    <button type="button" onclick="closeSidiGame()">✕ Exit</button>
+    <span>GOOGLE MAPS // SIDI BOU SAID</span>
+    <button type="button" onclick="closeSidiMap()">✕ Exit</button>
   </div>
-  <canvas id="sidiCanvas" width="560" height="360"></canvas>
-  <div class="game-status" id="gameStatus">Move with Arrow keys / WASD to reach Cliff View!</div>
-  <div class="dpad">
-    <span></span>
-    <button type="button" onclick="movePlayer(0,-1)">▲</button>
-    <span></span>
-    <button type="button" onclick="movePlayer(-1,0)">◀</button>
-    <button type="button" onclick="movePlayer(0,1)">▼</button>
-    <button type="button" onclick="movePlayer(1,0)">▶</button>
+  <div class="gmap-wrap">
+    <iframe
+      title="Sidi Bou Said Google Map"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      src="https://maps.google.com/maps?q=Sidi+Bou+Said,Tunisia&t=&z=16&ie=UTF8&iwloc=&output=embed">
+    </iframe>
   </div>
+  <div class="map-tip">Drag &amp; zoom to explore Sidi Bou Said — press ESC or Exit to return.</div>
 </div>
 
 <footer>© 2026 Yosri. From Sfax, Tunisia. Favorite color: black.</footer>
@@ -153,138 +150,22 @@ footer{text-align:center;padding:30px;color:#2bb80f;opacity:0;animation:spinInRi
 <a class="insta" href="https://www.instagram.com/yosri.zebda/" target="_blank">📷 Follow me on Instagram</a>
 
 <script>
-const canvas = document.getElementById('sidiCanvas');
-const ctx = canvas.getContext('2d');
-const statusEl = document.getElementById('gameStatus');
-const gameOverlay = document.getElementById('sidiGame');
+const mapOverlay = document.getElementById('sidiMapOverlay');
 
-// 0 = road, 1 = wall/building
-const tile = 40;
-const cols = 14, rows = 9;
-const map = [
-  [1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-  [1,0,0,0,1,0,0,0,0,1,0,0,0,1],
-  [1,0,1,0,1,0,1,1,0,1,0,1,0,1],
-  [1,0,1,0,0,0,1,0,0,0,0,1,0,1],
-  [1,0,1,1,1,0,1,0,1,1,1,1,0,1],
-  [1,0,0,0,1,0,0,0,0,0,1,0,0,1],
-  [1,1,1,0,1,1,1,1,1,0,1,0,1,1],
-  [1,0,0,0,0,0,0,0,0,0,0,0,0,1],
-  [1,1,1,1,1,1,1,1,1,1,1,1,1,1]
-];
-
-let player = { x: 1, y: 1 };
-const cafe = { x: 5, y: 3 };
-const goal = { x: 12, y: 1 };
-let gameOpen = false;
-let visitedCafe = false;
-let winTimer = null;
-
-function drawMap(){
-  ctx.fillStyle = '#020802';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-  // Subtle Google-Maps-style grid
-  for(let r = 0; r < rows; r++){
-    for(let c = 0; c < cols; c++){
-      const px = c * tile, py = r * tile;
-      if(map[r][c] === 1){
-        ctx.fillStyle = '#081b08';
-        ctx.fillRect(px + 2, py + 2, tile - 4, tile - 4);
-        ctx.strokeStyle = '#1f6611';
-        ctx.strokeRect(px + 2, py + 2, tile - 4, tile - 4);
-      } else {
-        ctx.fillStyle = '#030d03';
-        ctx.fillRect(px, py, tile, tile);
-        ctx.strokeStyle = '#39ff141a';
-        ctx.strokeRect(px, py, tile, tile);
-      }
-    }
-  }
-
-  // Labels on map
-  ctx.font = 'bold 10px Courier New';
-  ctx.textAlign = 'center';
-  ctx.fillStyle = '#2bb80f';
-  ctx.fillText('GATE', 1 * tile + 20, 1 * tile - 4);
-
-  // Café des Délices checkpoint
-  ctx.fillStyle = visitedCafe ? '#2bb80f' : '#39ff1455';
-  ctx.beginPath();
-  ctx.arc(cafe.x * tile + 20, cafe.y * tile + 20, 10, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = '#aaffaa';
-  ctx.fillText('CAFE', cafe.x * tile + 20, cafe.y * tile + 36);
-
-  // Cliff View goal
-  ctx.fillStyle = '#39ff14';
-  ctx.beginPath();
-  ctx.arc(goal.x * tile + 20, goal.y * tile + 20, 11, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = '#000';
-  ctx.fillText('END', goal.x * tile + 20, goal.y * tile + 23);
-
-  // Player GPS pin
-  ctx.fillStyle = '#aaffaa';
-  ctx.shadowColor = '#39ff14';
-  ctx.shadowBlur = 12;
-  ctx.beginPath();
-  ctx.arc(player.x * tile + 20, player.y * tile + 20, 9, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.shadowBlur = 0;
+function openSidiMap(){
+  mapOverlay.classList.add('open');
+  mapOverlay.setAttribute('aria-hidden', 'false');
 }
 
-function movePlayer(dx, dy){
-  if(!gameOpen || winTimer) return;
-  const nx = player.x + dx;
-  const ny = player.y + dy;
-  if(ny < 0 || ny >= rows || nx < 0 || nx >= cols) return;
-  if(map[ny][nx] === 1) return;
-
-  player.x = nx;
-  player.y = ny;
-
-  if(player.x === cafe.x && player.y === cafe.y && !visitedCafe){
-    visitedCafe = true;
-    statusEl.textContent = 'Passed Café des Délices! Head to END (Cliff View).';
-  }
-
-  if(player.x === goal.x && player.y === goal.y){
-    statusEl.textContent = 'You reached Sidi Bou Said Cliff View! Returning...';
-    drawMap();
-    winTimer = setTimeout(closeSidiGame, 1200);
-    return;
-  }
-  drawMap();
-}
-
-function openSidiGame(){
-  if(winTimer){ clearTimeout(winTimer); winTimer = null; }
-  player = { x: 1, y: 1 };
-  visitedCafe = false;
-  gameOpen = true;
-  statusEl.textContent = 'Move with Arrow keys / WASD to reach END (Cliff View)!';
-  gameOverlay.classList.add('open');
-  gameOverlay.setAttribute('aria-hidden', 'false');
-  drawMap();
-}
-
-function closeSidiGame(){
-  if(winTimer){ clearTimeout(winTimer); winTimer = null; }
-  gameOpen = false;
-  gameOverlay.classList.remove('open');
-  gameOverlay.setAttribute('aria-hidden', 'true');
+function closeSidiMap(){
+  mapOverlay.classList.remove('open');
+  mapOverlay.setAttribute('aria-hidden', 'true');
 }
 
 document.addEventListener('keydown', (e) => {
-  if(!gameOpen) return;
-  const k = e.key.toLowerCase();
-  if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k)) e.preventDefault();
-  if(k === 'arrowup' || k === 'w') movePlayer(0, -1);
-  else if(k === 'arrowdown' || k === 's') movePlayer(0, 1);
-  else if(k === 'arrowleft' || k === 'a') movePlayer(-1, 0);
-  else if(k === 'arrowright' || k === 'd') movePlayer(1, 0);
-  else if(k === 'escape') closeSidiGame();
+  if (e.key === 'Escape' && mapOverlay.classList.contains('open')) {
+    closeSidiMap();
+  }
 });
 </script>
 </body>
