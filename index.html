@@ -7,88 +7,54 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{font-size:130%}
-body{font-family:'Courier New',monospace;background:linear-gradient(160deg,#0b0214 0%,#1a052b 45%,#2d0a36 75%,#140424 100%);background-attachment:fixed;color:#ff2e97;line-height:1.6;overflow-x:hidden;min-height:100vh}
+body{font-family:'Courier New',monospace;background:linear-gradient(-45deg,#000000,#021a0f,#000000,#001a12);background-size:400% 400%;animation:bgShift 12s ease infinite;color:#39ff14;line-height:1.6;overflow-x:hidden}
 
-#welcome{position:fixed;inset:0;background:linear-gradient(160deg,#0b0214,#2d0a36,#091a2e);color:#ff2e97;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;animation:welcomeOut .6s ease 2.2s forwards}
-#welcome h1{font-size:3.5rem;background:linear-gradient(90deg,#ff2e97,#ff9966,#00f0ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 18px #ff2e97aa);animation:fadeUp .7s ease}
-#welcome p{font-size:1.1rem;color:#00f0ff;margin-top:12px;animation:fadeUp .7s ease .2s both}
-#welcome .secret-hint{font-size:.95rem;color:#ff9966;margin-top:10px;text-shadow:0 0 10px #ff2e97aa;animation:fadeUp .7s ease .45s both}
+#welcome{position:fixed;inset:0;background:#000;color:#39ff14;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;animation:welcomeOut .8s ease 2.2s forwards}
+#welcome h1{font-size:3.5rem;text-shadow:0 0 20px #39ff14;animation:fadeUp .7s ease}
+#welcome p{font-size:1.1rem;color:#2bb80f;margin-top:12px;animation:fadeUp .7s ease .2s both}
 
-nav{display:flex;justify-content:space-between;padding:20px 8%;position:sticky;top:0;background:#0b0214ee;border-bottom:2px solid #ff2e97;box-shadow:0 4px 20px #ff2e9744;opacity:0;animation:dropFromTop .75s cubic-bezier(.22,1,.36,1) 2.5s forwards;z-index:80}
-nav b{color:#ff2e97;text-shadow:0 0 10px #ff2e9788}
-nav a{color:#00f0ff;margin-left:20px;text-decoration:none;transition:.25s;display:inline-block}
-nav a:hover{color:#ff9966;text-shadow:0 0 10px #00f0ff;transform:scale(1.15)}
+nav{display:flex;justify-content:space-between;padding:20px 8%;position:sticky;top:0;background:#000000ee;border-bottom:1px solid #39ff14;animation:dropIn .7s ease;backdrop-filter:blur(6px)}
+nav b{color:#39ff14;text-shadow:0 0 10px #39ff1488}
+nav a{color:#2bb80f;margin-left:20px;text-decoration:none;transition:.25s;display:inline-block}
+nav a:hover{color:#aaffaa;text-shadow:0 0 8px #39ff14;transform:scale(1.15)}
 .hero{display:flex;align-items:center;justify-content:space-between;gap:40px;padding:80px 8%;flex-wrap:wrap}
-.hero>div:first-child{opacity:0;animation:spinInLeft .9s cubic-bezier(.22,1,.36,1) 2.8s forwards}
-.hero h1{font-size:5rem;color:#fff}
-.hero h1 span{background:linear-gradient(90deg,#ff2e97,#ff9966,#00f0ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 15px #ff2e9788)}
-.hero p{color:#a5f3fc;margin:15px 0;max-width:480px}
-
-/* حاوية التصويرة و الكأس السري */
-.photo-secret-wrap{position:relative;width:420px;height:420px;display:flex;align-items:center;justify-content:center;opacity:0;animation:spinInRight .9s cubic-bezier(.22,1,.36,1) 3.0s forwards}
-.secret-cup{position:absolute;width:150px;height:150px;border-radius:50%;background:#1a052b;border:2px solid #00f0ff;color:#00f0ff;font-size:4.2rem;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 30px #ff2e97aa,0 0 18px #00f0ff88;z-index:1;transition:.3s}
-.secret-cup:hover{transform:scale(1.12);box-shadow:0 0 45px #00f0ffaa}
-.photo-secret-wrap img{position:relative;z-index:2;width:420px;height:420px;object-fit:cover;border-radius:50%;border:3px solid #ff2e97;box-shadow:0 0 40px #ff2e9788,0 0 20px #00f0ff66;animation:pulse 2.5s ease-in-out 4s infinite;transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .35s;cursor:pointer}
-.photo-secret-wrap img:hover{transform:scale(1.06)}
-.photo-secret-wrap.moved img{animation:none;transform:translate(150px,-55px) scale(.62) rotate(12deg);opacity:.92}
-
-/* بلاكة Claim the secret gift */
-#giftModal{position:fixed;inset:0;background:#0b0214ee;z-index:1100;display:none;align-items:center;justify-content:center;padding:20px}
-#giftModal.open{display:flex;animation:fadeUp .3s ease}
-.gift-box{background:linear-gradient(145deg,#1a052b,#0b0214);border:2px solid #00f0ff;border-radius:16px;padding:34px 28px;text-align:center;max-width:440px;width:100%;box-shadow:0 0 45px #ff2e9766,0 0 25px #00f0ff44}
-.gift-box .trophy{font-size:3.5rem;margin-bottom:10px}
-.gift-box h3{font-size:1.6rem;color:#ff2e97;text-shadow:0 0 12px #ff2e9788;margin-bottom:12px}
-.gift-box p{color:#a5f3fc;font-size:.95rem;margin-bottom:22px}
-
-.btn{display:inline-block;padding:12px 24px;background:linear-gradient(90deg,#ff2e97,#ff9966,#00f0ff);color:#0b0214;border-radius:6px;text-decoration:none;font-weight:bold;transition:.25s;border:none;cursor:pointer;font-family:inherit;box-shadow:0 0 16px #ff2e9755}
-.btn:hover{transform:translateY(-3px) scale(1.15);box-shadow:0 6px 24px #ff2e97aa,0 0 14px #00f0ff88}
-section{padding:60px 8%;opacity:0;animation:spinInLeft .9s cubic-bezier(.22,1,.36,1) 3.2s forwards}
-h2{color:#00f0ff;margin-bottom:25px;text-shadow:0 0 12px #00f0ff66}
-h2::before{content:"> ";color:#ff2e97}
+.hero>div{animation:slideInLeft .8s ease}
+.hero h1{font-size:5rem}
+.hero h1 span{color:#39ff14;text-shadow:0 0 15px #39ff1488;border-right:3px solid #39ff14;white-space:nowrap;overflow:hidden;display:inline-block;animation:typing 2s steps(6) 1s both, blink .8s step-end infinite}
+.hero p{color:#2bb80f;margin:15px 0;max-width:480px}
+.hero img{width:420px;height:420px;object-fit:cover;border-radius:50%;border:3px solid #39ff14;box-shadow:0 0 40px #39ff1488;animation:slideInRight .8s ease, pulse 2.5s ease-in-out infinite;transition:.3s}
+.hero img:hover{transform:scale(1.1)}
+.btn{display:inline-block;padding:12px 24px;background:#39ff14;color:#000;border-radius:6px;text-decoration:none;font-weight:bold;transition:.25s}
+.btn:hover{transform:translateY(-3px) scale(1.15);box-shadow:0 6px 18px #39ff1488}
+section{padding:60px 8%}
+h2{color:#39ff14;margin-bottom:25px;text-shadow:0 0 12px #39ff1466}
+h2::before{content:"> "}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
-.card{background:#120422cc;border:1px solid #ff2e9788;padding:25px;border-radius:10px;transition:.3s;opacity:0;animation:spinInLeft .9s cubic-bezier(.22,1,.36,1) forwards}
-.card h3{color:#ff9966;margin-bottom:6px}
-.card p{color:#e0f2fe}
-.card:nth-child(even){animation-name:spinInRight}
-.card:nth-child(1){animation-delay:3.3s}
-.card:nth-child(2){animation-delay:3.45s}
-.card:nth-child(3){animation-delay:3.6s}
-.card:nth-child(4){animation-delay:3.75s}
-.card:nth-child(5){animation-delay:3.9s}
-.card:nth-child(6){animation-delay:4.05s}
-.card:nth-child(7){animation-delay:4.2s}
-.card:hover{transform:translateY(-8px) scale(1.08);border-color:#00f0ff;box-shadow:0 10px 28px #ff2e9755,0 0 16px #00f0ff44}
+.card{background:#0a0a0a;border:1px solid #1f6611;padding:25px;border-radius:10px;transition:.3s;opacity:0;animation:fadeUp .6s ease forwards}
+.card:nth-child(1){animation-delay:.05s}
+.card:nth-child(2){animation-delay:.15s}
+.card:nth-child(3){animation-delay:.25s}
+.card:nth-child(4){animation-delay:.35s}
+.card:nth-child(5){animation-delay:.45s}
+.card:nth-child(6){animation-delay:.55s}
+.card:nth-child(7){animation-delay:.65s}
+.card:hover{transform:translateY(-8px) scale(1.08);border-color:#39ff14;box-shadow:0 10px 25px #39ff1455}
 .card .e{font-size:2rem}
-footer{text-align:center;padding:30px;color:#00f0ff;opacity:0;animation:spinInRight .9s cubic-bezier(.22,1,.36,1) 4.4s forwards}
+footer{text-align:center;padding:30px;color:#2bb80f}
 
-.insta{position:fixed;bottom:24px;right:24px;background:linear-gradient(45deg,#2d0a36,#ff2e97,#ff9966);color:#fff;border:2px solid #00f0ff;padding:16px 26px;border-radius:40px;text-decoration:none;font-weight:bold;font-size:1.1rem;box-shadow:0 0 25px #ff2e9788;z-index:50;transition:.3s;opacity:0;animation:spinInRight .9s cubic-bezier(.22,1,.36,1) 4.5s forwards}
-.insta:hover{transform:scale(1.1);background:linear-gradient(45deg,#00f0ff,#ff2e97);color:#0b0214;box-shadow:0 0 35px #00f0ffaa}
+.insta{position:fixed;bottom:24px;right:24px;background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af,#515bd4);color:#fff;padding:16px 26px;border-radius:40px;text-decoration:none;font-weight:bold;font-size:1.1rem;box-shadow:0 0 25px #dd2a7baa;z-index:50;transition:.3s;animation:bounceIn 1s ease .5s both}
+.insta:hover{transform:scale(1.1)}
 
-/* خريطة Google Maps حقيقية لـ Sidi Bou Said بألوان GTA 6 Vice City */
-#sidiMapOverlay{position:fixed;inset:0;background:#0b0214f5;z-index:1000;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:14px}
-#sidiMapOverlay.open{display:flex;animation:fadeUp .3s ease}
-.map-hud{width:min(820px,100%);display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:#00f0ff}
-.map-hud button{background:transparent;color:#ff2e97;border:1px solid #ff2e97;border-radius:6px;padding:6px 14px;cursor:pointer;font-family:inherit;font-weight:bold;transition:.2s}
-.map-hud button:hover{background:#ff2e97;color:#0b0214}
-.gmap-wrap{width:min(820px,100%);height:min(480px,68vh);border:2px solid #ff2e97;border-radius:14px;overflow:hidden;box-shadow:0 0 35px #ff2e9766,0 0 20px #00f0ff44;background:#0b0214}
-.gmap-wrap iframe{width:100%;height:100%;border:0;filter:grayscale(80%) invert(90%) hue-rotate(270deg) saturate(320%) contrast(1.15) brightness(0.9)}
-.map-tip{color:#ff9966;font-size:.85rem;text-align:center}
-
-@keyframes dropFromTop{
-  from{opacity:0;transform:translateY(-100%)}
-  to{opacity:1;transform:translateY(0)}
-}
-@keyframes spinInLeft{
-  from{opacity:0;transform:translateX(-120vw) rotate(-360deg) scale(0.7)}
-  to{opacity:1;transform:translateX(0) rotate(0deg) scale(1)}
-}
-@keyframes spinInRight{
-  from{opacity:0;transform:translateX(120vw) rotate(360deg) scale(0.7)}
-  to{opacity:1;transform:translateX(0) rotate(0deg) scale(1)}
-}
+@keyframes slideInLeft{from{opacity:0;transform:translateX(-80px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideInRight{from{opacity:0;transform:translateX(80px)}to{opacity:1;transform:translateX(0)}}
+@keyframes dropIn{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:translateY(0)}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes bounceIn{0%{opacity:0;transform:scale(.3)}60%{opacity:1;transform:scale(1.15)}100%{transform:scale(1)}}
 @keyframes welcomeOut{to{opacity:0;visibility:hidden}}
+@keyframes bgShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes typing{from{width:0}to{width:100%}}
+@keyframes blink{50%{border-color:transparent}}
 </style>
 </head>
 <body>
@@ -96,7 +62,6 @@ footer{text-align:center;padding:30px;color:#00f0ff;opacity:0;animation:spinInRi
 <div id="welcome">
 <h1>Welcome.</h1>
 <p>This website is coded by Yosri Ben Moussa</p>
-<p class="secret-hint">Secret gift</p>
 </div>
 
 <nav><b>YOSRI_</b><div><a href="#about">About</a><a href="#hobbies">Hobbies</a><a href="#goals">Goals</a></div></nav>
@@ -108,10 +73,7 @@ footer{text-align:center;padding:30px;color:#00f0ff;opacity:0;animation:spinInRi
 <p>A 7th grade student who loves technology, coding and sports. One day I will be a coder or a cybersecurity expert.</p>
 <a class="btn" href="#hobbies">Explore my world</a>
 </div>
-<div class="photo-secret-wrap" id="photoWrap">
-  <button class="secret-cup" id="secretCup" type="button" onclick="openGiftModal()" aria-label="Secret trophy">🏆</button>
-  <img src="me.jpg" alt="Yosri" onclick="togglePhotoSecret()" title="Tap me">
-</div>
+<img src="me.jpg" alt="Yosri">
 </div>
 
 <section id="about">
@@ -140,76 +102,8 @@ footer{text-align:center;padding:30px;color:#00f0ff;opacity:0;animation:spinInRi
 </div>
 </section>
 
-<section id="discover">
-<h2>Discover Tunisia</h2>
-<button class="btn" type="button" onclick="openSidiMap()">Open Sidi Bou Said Map</button>
-</section>
-
-<div id="sidiMapOverlay" aria-hidden="true">
-  <div class="map-hud">
-    <span>GOOGLE MAPS // SIDI BOU SAID</span>
-    <button type="button" onclick="closeSidiMap()">✕ Exit</button>
-  </div>
-  <div class="gmap-wrap">
-    <iframe
-      title="Sidi Bou Said Google Map"
-      loading="lazy"
-      referrerpolicy="no-referrer-when-downgrade"
-      src="https://maps.google.com/maps?q=Sidi+Bou+Said,Tunisia&t=&z=16&ie=UTF8&iwloc=&output=embed">
-    </iframe>
-  </div>
-  <div class="map-tip">Drag &amp; zoom to explore Sidi Bou Said — press ESC or Exit to return.</div>
-</div>
-
-<div id="giftModal" aria-hidden="true">
-  <div class="gift-box">
-    <div class="trophy">🏆</div>
-    <h3>Claim the secret gift</h3>
-    <p>You found the hidden trophy behind Yosri's photo!</p>
-    <button class="btn" type="button" onclick="closeGiftModal()">Close</button>
-  </div>
-</div>
-
 <footer>© 2026 Yosri. From Sfax, Tunisia. Favorite color: black.</footer>
 
 <a class="insta" href="https://www.instagram.com/yosri.zebda/" target="_blank">📷 Follow me on Instagram</a>
-
-<script>
-const mapOverlay = document.getElementById('sidiMapOverlay');
-const photoWrap = document.getElementById('photoWrap');
-const giftModal = document.getElementById('giftModal');
-
-function togglePhotoSecret(){
-  photoWrap.classList.toggle('moved');
-}
-
-function openGiftModal(){
-  giftModal.classList.add('open');
-  giftModal.setAttribute('aria-hidden', 'false');
-}
-
-function closeGiftModal(){
-  giftModal.classList.remove('open');
-  giftModal.setAttribute('aria-hidden', 'true');
-  photoWrap.classList.remove('moved');
-}
-
-function openSidiMap(){
-  mapOverlay.classList.add('open');
-  mapOverlay.setAttribute('aria-hidden', 'false');
-}
-
-function closeSidiMap(){
-  mapOverlay.classList.remove('open');
-  mapOverlay.setAttribute('aria-hidden', 'true');
-}
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    if (mapOverlay.classList.contains('open')) closeSidiMap();
-    if (giftModal.classList.contains('open')) closeGiftModal();
-  }
-});
-</script>
 </body>
 </html>
